@@ -2,7 +2,7 @@
 
 **English** · [中文](README.zh-CN.md)
 
-[![CI](https://github.com/turlamai/tiff/actions/workflows/ci.yml/badge.svg)](https://github.com/turlamai/tiff/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/turlamai-labs/tiff/actions/workflows/ci.yml/badge.svg)](https://github.com/turlamai-labs/tiff/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 FFI bindings to [libtiff](https://libtiff.gitlab.io/libtiff/) for Racket:
 decode any TIFF that libtiff can read into RGBA pixels, encode RGBA pixels

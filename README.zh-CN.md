@@ -2,7 +2,7 @@
 
 [English](README.md) · **中文**
 
-[![CI](https://github.com/turlamai/tiff/actions/workflows/ci.yml/badge.svg)](https://github.com/turlamai/tiff/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/turlamai-labs/tiff/actions/workflows/ci.yml/badge.svg)](https://github.com/turlamai-labs/tiff/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Racket 的 [libtiff](https://libtiff.gitlab.io/libtiff/) FFI 绑定：把 libtiff 能读取的任意 TIFF 解码为 RGBA 像素，把 RGBA 像素编码为 TIFF，并读取基本元数据。
 
