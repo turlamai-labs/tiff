@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-vmpal]
+        os: [[self-hosted, linux, x64], macos-vmpal]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -29,22 +29,16 @@ jobs:
           sudo apt-get install -y libtiff-dev
 
       - name: Install libtiff (macOS)
-        if: runner.os == 'macOS'
         run: brew install libtiff
 
       - name: Set up Racket
         if: runner.os != 'macOS'
-        uses: Bogdanp/setup-racket@v1.12
-        with:
-          # arm64 on macOS: brew's libtiff is arm64-only, and an x64 Racket
-          # (the action default) cannot dlopen it.
-          architecture: ${{ matrix.os == 'macos-latest' && 'arm64' || 'x64' }}
-          version: stable
-      - name: Use Racket on the shared macOS runner
-        if: runner.os == 'macOS'
+      - name: Set up Racket
+        if: runner.os != 'macOS'
+      - name: Use the Racket preinstalled on the shared runner
         shell: bash
         run: |
-          # Racket is preinstalled in the VMPal macOS virtual machine.
+          # Racket is preinstalled on every shared self-hosted runner.
           version="stable"
           case "$version" in stable|current) version=9.3 ;; esac
           echo "$HOME/tools/racket-$version/bin" >> "$GITHUB_PATH"
