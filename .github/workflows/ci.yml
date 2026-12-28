@@ -29,12 +29,9 @@ jobs:
           sudo apt-get install -y libtiff-dev
 
       - name: Install libtiff (macOS)
+        if: runner.os == 'macOS'
         run: brew install libtiff
 
-      - name: Set up Racket
-        if: runner.os != 'macOS'
-      - name: Set up Racket
-        if: runner.os != 'macOS'
       - name: Use the Racket preinstalled on the shared runner
         shell: bash
         run: |
@@ -49,6 +46,15 @@ jobs:
           if [ -d "$HOME/tools/openssl/bin" ]; then
             echo "$HOME/tools/openssl/bin" >> "$GITHUB_PATH"
           fi
+
+      # The runner's Racket installation persists between jobs; drop the package
+      # of an earlier run so the current sources are installed fresh.
+      - name: Remove package left by an earlier run
+        shell: bash
+        run: |
+          for scope in installation user; do
+            raco pkg uninstall --force --batch --no-setup --scope "$scope" tiff 2>/dev/null || true
+          done
 
       - name: Install package
         run: raco pkg install --auto --link "$(pwd)"
