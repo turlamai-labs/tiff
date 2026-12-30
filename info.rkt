@@ -1,5 +1,7 @@
 #lang info
 
+(define name "tiff")
+
 ;; 'multi: the collection directory is the `tiff/` subdirectory (the same
 ;; layout used by draw-lib, db-lib, compiler-lib, ...).  Declaring a string
 ;; collection name here would make the package single-collection with the
