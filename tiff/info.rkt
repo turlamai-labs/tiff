@@ -1,7 +1,6 @@
 #lang info
 
-;; Collection-level info: `raco setup` discovers documentation only from the
-;; `scribblings` field of a collection's own info.rkt; for `collection 'multi`
+;; Collection-level info: the manual lives in the separate `tiff-doc` collection,
+;; whose own info.rkt registers it with `raco setup`.
 ;; packages a package-root declaration is never consulted when rendering.
 (define collection "tiff")
-(define scribblings '(("scribblings/tiff.scrbl" ())))

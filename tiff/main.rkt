@@ -3,7 +3,7 @@
 ;; tiff: FFI bindings to libtiff.
 ;;
 ;; Decode any TIFF libtiff can read to RGBA, encode RGBA to TIFF, and read
-;; basic metadata.  See tiff/scribblings/tiff.scrbl for the full manual.
+;; basic metadata.  See tiff-doc/scribblings/tiff.scrbl for the full manual.
 
 (require racket/contract/base
          "private/ffi.rkt"

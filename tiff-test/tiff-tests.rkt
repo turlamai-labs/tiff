@@ -25,7 +25,7 @@
 ;; 7x5 PNG of the color (R G B) = (199 32 77) written with racket/draw.
 ;; Provenance: see README.md ("Regenerating the golden file").
 (define-runtime-path golden-tiff-path
-  (build-path 'up 'up "test" "data" "golden-sips-red-7x5.tiff"))
+  (build-path 'up "test" "data" "golden-sips-red-7x5.tiff"))
 
 ;; ---------------------------------------------------------------------------
 ;; Helpers

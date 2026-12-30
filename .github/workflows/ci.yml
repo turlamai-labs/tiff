@@ -46,8 +46,14 @@ jobs:
         run: raco pkg install --auto --link "$(pwd)"
 
       - name: Run tests
-        run: raco test tiff/test/tiff-test.rkt
+        run: raco test tiff-test/tiff-test.rkt
         env:
           # Homebrew's libtiff lives in /opt/homebrew/lib, which is not in
           # the default dlopen path.  Harmless (unused) on Linux.
           DYLD_FALLBACK_LIBRARY_PATH: /opt/homebrew/lib
+
+      - name: Build Scribble reference and check package dependencies
+        run: raco setup --check-pkg-deps -l tiff tiff-doc
+      - name: Render the manual from tiff-doc/
+        shell: bash
+        run: raco scribble --htmls --dest "$(pwd)/tiff-doc-render" tiff-doc/scribblings/tiff.scrbl
