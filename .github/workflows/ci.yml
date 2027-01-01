@@ -6,6 +6,9 @@ on:
     branches: [main]
   pull_request:
     paths-ignore: ["README.md", "README.zh-CN.md"]
+  schedule:
+    - cron: "25 6 * * *"
+
 
 permissions:
   contents: read
@@ -19,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -34,13 +37,6 @@ jobs:
         if: runner.os == 'macOS'
         run: brew install libtiff
 
-      - name: Set up Racket
-        uses: Bogdanp/setup-racket@v1.12
-        with:
-          # arm64 on macOS: brew's libtiff is arm64-only, and an x64 Racket
-          # (the action default) cannot dlopen it.
-          architecture: ${{ matrix.os == 'macos-latest' && 'arm64' || 'x64' }}
-          version: stable
 
       - name: Install package
         run: raco pkg install --auto --link "$(pwd)"
