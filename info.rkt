@@ -17,11 +17,11 @@
 ;; The catalog build farm runs `raco test --package`, executing every module
 ;; in the package as a test.  The modules that load libtiff at require time
 ;; cannot run on machines without the native library (the farm), so they are
-;; omitted here; the CI workflow and `raco test tiff/test/tiff-test.rkt`
+;; omitted here; the CI workflow and `raco test tiff-test/tiff-test.rkt`
 ;; exercise the full suite through the probe entry point.
 (define test-omit-paths
-  '("tiff/test/tiff-tests.rkt"      ; loaded conditionally by the entry probe
-    "tiff/scribblings"              ; documentation, not tests
+  '("tiff-test/tiff-tests.rkt"      ; loaded conditionally by the entry probe
+    "tiff-doc"              ; documentation, not tests
     "tiff/main.rkt"
     "tiff/private/ffi.rkt"
     "tiff/private/decode.rkt"

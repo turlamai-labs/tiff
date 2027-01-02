@@ -101,7 +101,7 @@ racket -e '(require racket/draw racket/class)
 sips -s format tiff tiny-red.png --out test/data/golden-sips-red-7x5.tiff
 ```
 
-然后视需要更新 `tiff/test/tiff-tests.rkt` 中的期望值。
+然后视需要更新 `tiff-test/tiff-tests.rkt` 中的期望值。
 
 ## 许可证
 

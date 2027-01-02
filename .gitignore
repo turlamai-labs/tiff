@@ -7,3 +7,4 @@ compiled/
 # OS noise
 .DS_Store
 Thumbs.db
+/tiff-doc/doc/

@@ -11,7 +11,7 @@ Multi-collection 包：collection 即 `tiff/` 子目录，scribblings 声明在 
 ```bash
 brew install libtiff            # 原生依赖（CI 同款）
 raco pkg install --auto --link "$(pwd)"
-raco test tiff/test/tiff-test.rkt
+raco test tiff-test/tiff-test.rkt
 ```
 
 ## 验证与发版
